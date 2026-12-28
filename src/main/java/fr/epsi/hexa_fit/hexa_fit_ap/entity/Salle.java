@@ -5,15 +5,37 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
 
-//les @ sont des annotations pour le posgresql
+//les @ sont des annotations pour le posgresq
+// Les annotations portent une majuscule
 @Entity
 public class Salle {
-    // Les attributs portent une majuscule
     //declarer un attributs = porté type nom
     @Id
+
     //communique a postgresql le fait de mettre automatiquement l'id
     @GeneratedValue(strategy= GenerationType.IDENTITY)
+
+    //attributs :
     private Long id;
     private String nom;
     private int capaciteMax;
+    //Obliger pour JPA
+    protected Salle(){}
+    //Constructeur
+    public Salle(String nom,int capaciteMax){
+        this.nom = nom;
+        this.capaciteMax = capaciteMax;
+    }
+    //Getter = porte type getnom
+    public Long getId(){
+        return id;
+    }
+
+    public String getNom(){
+        return nom;
+    }
+
+    public int getCapaciteMax(){
+        return capaciteMax;
+    }
 }
