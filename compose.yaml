@@ -1,0 +1,27 @@
+# https://hub.docker.com/_/postgres/
+services:
+
+  db:
+      image: postgres:17-alpine
+      restart: on-failure
+      #seulement si il y'a des erreurs
+
+      environment:
+        POSTGRES_PASSWORD: vingts_please
+        POSTGRES_DB: DB_HEXAFIT
+        POSTGRES_USER: Admin
+
+      ports:
+        - 5433:5432
+      volumes:
+        - hexafit-data:/var/lib/postgresql/data
+
+
+  adminer:
+    image: adminer
+    restart: on-failure
+    ports:
+       - 8082:8080
+
+volumes:
+  hexafit-data:
